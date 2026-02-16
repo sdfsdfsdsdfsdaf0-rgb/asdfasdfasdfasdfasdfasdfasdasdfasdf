@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>GOV Helper</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" id="theme-color" content="#0F172A">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 90%;
+            max-width: 400px;
+        }
+        .toast {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--shadow-lg);
+            border-left: 4px solid var(--primary);
+            animation: slideIn 0.3s ease-out;
+        }
+        .toast.success { border-left-color: var(--success); }
+        .toast.error { border-left-color: var(--danger); }
+        .toast.hiding { animation: slideOut 0.3s ease-in forwards; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideOut { to { opacity: 0; transform: translateY(-20px); } }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">      
+        </header>
+
+        <main class="app-main">
+            <section id="main" class="page active">
+                <div class="hero-section">
+                    <div class="hero-content">
+                        <h1 class="hero-title">
+                            <span class="gradient-text">GOV Helper</span>
+                        </h1>
+                        <p class="hero-subtitle">Ваш помощник в работе государственных структур</p>
+                        <div class="currency-selector">
+                            <div class="currency-tabs">
+                                <button class="currency-tab" data-currency="USD">
+                                    <span class="flag">🇺🇸</span>
+                                    <span>USD</span>
+                                </button>
+                                <button class="currency-tab" data-currency="RUB">
+                                    <span class="flag">🇷🇺</span>
+                                    <span>RUB</span>
+                                </button>
+                                <button class="currency-tab" data-currency="UAH">
+                                    <span class="flag">🇺🇦</span>
+                                    <span>UAH</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2>Выберите тариф</h2>
+                        <p id="currentCurrencyInfo">Для новых пользователей</p>
+                    </div>
+                    <div class="pricing-section" id="newUserPricing">
+                        <div class="pricing-cards">
+                            <div class="pricing-card" data-plan="15">
+                                <div class="pricing-badge">
+                                    <i class="fas fa-bolt"></i>
+                                    <span>ПОПРОБОВАТЬ</span>
+                                </div>
+                                <div class="pricing-header">
+                                    <h3>15 дней</h3>
+                                    <div class="pricing-price">
+                                        <span class="price" data-uah="99" data-rub="188" data-usd="2.30">99</span>
+                                        <span class="currency">грн</span>
+                                    </div>
+                                </div>
+                                <ul class="pricing-features">
+                                    <li><i class="fas fa-check"></i> Полный доступ ко всем функциям</li>
+                                    <li><i class="fas fa-check"></i> Техподдержка</li>
+                                    
+                                </ul>
+                                <button class="btn-primary btn-buy" data-plan="15" data-for="new">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <span>Купить</span>
+                                </button>
+                            </div>
+                            <div class="pricing-card popular" data-plan="30">
+                                <div class="pricing-badge popular-badge">
+                                    <i class="fas fa-crown"></i>
+                                    <span>ПОПУЛЯРНЫЙ</span>
+                                </div>
+                                <div class="pricing-header">
+                                    <h3>30 дней</h3>
+                                    <div class="pricing-price">
+                                        <span class="price" data-uah="249" data-rub="475" data-usd="5.90">249</span>
+                                        <span class="currency">грн</span>
+                                    </div>
+                                </div>
+                                <ul class="pricing-features">
+                                    <li><i class="fas fa-check"></i> Полный доступ ко всем функциям</li>
+                                    <li><i class="fas fa-check"></i> Приоритетная поддержка</li>
+                                
+                                    <li><i class="fas fa-check"></i> Раный доступ к обновлению</li>
+                                </ul>
+                                <button class="btn-primary btn-buy" data-plan="30" data-for="new">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <span>Купить</span>
+                                </button>
+                            </div>
+                            <div class="pricing-card" data-plan="365">
+                                <div class="pricing-badge">
+                                    <i class="fas fa-gem"></i>
+                                    <span>ВЫГОДНО</span>
+                                </div>
+                                <div class="pricing-header">
+                                    <h3>365 дней</h3>
+                                    <div class="pricing-price">
+                                        <span class="price" data-uah="1999" data-rub="3799" data-usd="47.30">1999</span>
+                                        <span class="currency">грн</span>
+                                    </div>
+                                    <div class="pricing-savings">
+                                        <i class="fas fa-percentage"></i>
+                                        <span>Экономия 33%</span>
+                                    </div>
+                                </div>
+                                <ul class="pricing-features">
+                                    <li><i class="fas fa-check"></i> Полный доступ ко всем функциям</li>
+                                    <li><i class="fas fa-check"></i> VIP поддержка 24/7</li>
+                                    <li><i class="fas fa-check"></i> Ранный доступ + бета-тест</li>
+                                    
+                                </ul>
+                                <button class="btn-primary btn-buy" data-plan="365" data-for="new">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <span>Купить</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pricing-section hidden" id="renewalPricing">
+                        <div class="pricing-cards">
+                            <div class="pricing-card" data-plan="15-renew">
+                                <div class="pricing-badge">
+                                    <i class="fas fa-bolt"></i>
+                                    <span>ПРОДЛЕНИЕ</span>
+                                </div>
+                                <div class="pricing-header">
+                                    <h3>15 дней</h3>
+                                    <div class="pricing-price">
+                                        <span class="price" data-uah="149" data-rub="285" data-usd="3.50">149</span>
+                                        <span class="currency">грн</span>
+                                    </div>
+                                </div>
+                                <ul class="pricing-features">
+                                    <li><i class="fas fa-check"></i> Продление подписки</li>
+                                    <li><i class="fas fa-check"></i> Техподдержка</li>
+                                    <li><i class="fas fa-check"></i> Базовые функции</li>
+                                </ul>
+                                <button class="btn-primary btn-buy" data-plan="15" data-for="renew">
+                                    <i class="fas fa-sync-alt"></i>
+                                    <span>Продлить</span>
+                                </button>
+                            </div>
+                            <div class="pricing-card popular" data-plan="30-renew">
+                                <div class="pricing-badge popular-badge">
+                                    <i class="fas fa-crown"></i>
+                                    <span>ВЫГОДНО</span>
+                                </div>
+                                <div class="pricing-header">
+                                    <h3>30 дней</h3>
+                                    <div class="pricing-price">
+                                        <span class="price" data-uah="299" data-rub="570" data-usd="7.00">299</span>
+                                        <span class="currency">грн</span>
+                                    </div>
+                                </div>
+                                <ul class="pricing-features">
+                                    <li><i class="fas fa-check"></i> Продление подписки</li>
+                                    <li><i class="fas fa-check"></i> Приоритетная поддержка</li>
+                                    <li><i class="fas fa-check"></i> Все функции</li>
+                                    <li><i class="fas fa-check"></i> Обновления</li>
+                                </ul>
+                                <button class="btn-primary btn-buy" data-plan="30" data-for="renew">
+                                    <i class="fas fa-sync-alt"></i>
+                                    <span>Продлить</span>
+                                </button>
+                            </div>
+                            <div class="pricing-card" data-plan="365-renew">
+                                <div class="pricing-badge">
+                                    <i class="fas fa-gem"></i>
+                                    <span>МАКСИМУМ</span>
+                                </div>
+                                <div class="pricing-header">
+                                    <h3>365 дней</h3>
+                                    <div class="pricing-price">
+                                        <span class="price" data-uah="2499" data-rub="4750" data-usd="59.00">2499</span>
+                                        <span class="currency">грн</span>
+                                    </div>
+                                    <div class="pricing-savings">
+                                        <i class="fas fa-percentage"></i>
+                                        <span>Экономия 30%</span>
+                                    </div>
+                                </div>
+                                <ul class="pricing-features">
+                                    <li><i class="fas fa-check"></i> Продление на год</li>
+                                    <li><i class="fas fa-check"></i> VIP поддержка 24/7</li>
+                                    <li><i class="fas fa-check"></i> Все функции + бета-тест</li>
+                                    <li><i class="fas fa-check"></i> Автообновления</li>
+                                    <li><i class="fas fa-check"></i> Высший приоритет</li>
+                                </ul>
+                                <button class="btn-primary btn-buy" data-plan="365" data-for="renew">
+                                    <i class="fas fa-sync-alt"></i>
+                                    <span>Продлить</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>           
+            </section>
+
+            <section id="profile" class="page">
+                <div class="profile-section">
+                    <div class="profile-header">
+                        <div class="profile-avatar" id="userAvatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="profile-info">
+                            <h2 id="userName">Загрузка...</h2>
+                            <p class="user-id" id="userTelegram"></p>
+                            <div class="user-status" id="userStatusBadge">
+                                <span class="status-dot"></span>
+                                <span>Загрузка...</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div class="stat-details">
+                                <span class="stat-title">Подписка GOV</span>
+                                <span class="stat-value" id="govDays">0 дней</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-key"></i>
+                            </div>
+                            <div class="stat-details">
+                                <span class="stat-title">Ключ активации</span>
+                                <span class="stat-value key-value" id="userKey">Загрузка...</span>
+                                <button class="copy-btn" data-copy="key">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="action-btn" id="supportBtn">
+                            <i class="fas fa-headset"></i>
+                            <span>Техподдержка</span>
+                        </button>
+                        <button class="action-btn" id="promoBtn">
+                            <i class="fas fa-gift"></i>
+                            <span>Активировать промокод</span>
+                        </button>
+                        <a href="#" class="action-btn" id="launcherBtn" style="display: none;">
+                            <i class="fas fa-download"></i>
+                            <span>Скачать лаунчер</span>
+                        </a> 
+                    </div>
+                </div>
+            </section>
+
+            <section id="factions" class="page">
+                <div class="factions-section">
+                    <div class="section-header">
+                        <h2>Доступные фракции</h2>
+                        <p>Выберите фракцию для просмотра функций</p>
+                    </div>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="factionSearch" placeholder="Поиск фракции...">
+                    </div>
+                    <div class="factions-grid" id="factionsList">
+                    </div>
+                </div>
+            </section>
+
+            <section id="contests" class="page">
+                <div class="contests-section">
+                    <div class="section-header">
+                        <h2>Текущие конкурсы</h2>
+                        <p>Участвуйте и получайте призы</p>
+                    </div>
+
+                    <div class="contests-list">
+                        <div class="contest-card">
+                            <div class="contest-header">
+                                <div class="contest-badge">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <div class="contest-info">
+                                    <h3>GOV Helper</h3>
+                                    <p class="contest-subtitle">Получи подписку на 30 дней</p>
+                                </div>
+                            </div>
+                            <div class="contest-details">
+                                <div class="detail">
+                                    <i class="fas fa-clock"></i>
+                                    <span>До: <strong id="contestTimer">--:--:--</strong></span>
+                                </div>
+                                <div class="detail">
+                                    <i class="fas fa-users"></i>
+                                    <span>Участников: <strong id="contestParticipants">0</strong></span>
+                                </div>
+                            </div>
+                            <button class="btn-secondary btn-disabled" disabled>
+                                <i class="fas fa-calendar-check"></i>
+                                <span>Конкурс завершен</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="promoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Активация промокода</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <i class="fas fa-gift"></i>
+                    <input type="text" id="promoCode" placeholder="Введите промокод" maxlength="20">
+                </div>
+                <button class="btn-primary" id="activatePromoBtn">
+                    <i class="fas fa-check"></i>
+                    <span>Активировать</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="factionModal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3 id="factionModalTitle"></h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="factionModalContent"></div>
+        </div>
+    </div>
+
+    <footer class="app-footer">
+        <div class="header-tabs">
+            <button class="tab-btn active" data-tab="main">
+                <i class="fas fa-home"></i>
+                <span>Главная</span>
+            </button>
+            <button class="tab-btn" data-tab="profile">
+                <i class="fas fa-user"></i>
+                <span>Профил</span>
+            </button>
+            <button class="tab-btn" data-tab="factions">
+                <i class="fas fa-building"></i>
+                <span>Фракции</span>
+            </button>
+            <button class="tab-btn" data-tab="contests">
+                <i class="fas fa-trophy"></i>
+                <span>Конкурсы</span>
+            </button>
+        </div>
+    </footer>
+
+    <div id="paymentMethodModal" class="modal">
+        <div class="modal-content medium">
+            <div class="modal-header">
+                <h3>Выберите способ оплаты</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="payment-selected-plan">
+                    <span id="selectedPlanInfo">Выбранный тариф: 30 дней</span>
+                    <span id="selectedPlanPrice" class="plan-price-badge"></span>
+                </div>
+                <div class="payment-methods-list">
+                    <button class="payment-method-btn" data-method="stars">
+                        <div class="payment-method-icon stars-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="payment-method-info">
+                            <span class="payment-method-title">Telegram Stars</span>
+                            <span class="payment-method-desc">Оплата звездами Telegram</span>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <button class="payment-method-btn" data-method="cryptobot">
+                        <div class="payment-method-icon crypto-icon">
+                            <i class="fab fa-bitcoin"></i>
+                        </div>
+                        <div class="payment-method-info">
+                            <span class="payment-method-title">Crypto Bot</span>
+                            <span class="payment-method-desc">Оплата криптовалютой</span>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <button class="payment-method-btn" data-method="funpay">
+                        <div class="payment-method-icon funpay-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="payment-method-info">
+                            <span class="payment-method-title">FunPay</span>
+                            <span class="payment-method-desc">Оплата через FunPay</span>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <button class="payment-method-btn" data-method="other">
+                        <div class="payment-method-icon other-icon">
+                            <i class="fas fa-ellipsis-h"></i>
+                        </div>
+                        <div class="payment-method-info">
+                            <span class="payment-method-title">Другое</span>
+                            <span class="payment-method-desc">Связаться с поддержкой</span>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <input type="hidden" id="paymentPlanDays">
+                <input type="hidden" id="paymentIsRenewal">
+            </div>
+        </div>
+    </div>
+
+    <div id="starsPaymentModal" class="modal">
+        <div class="modal-content medium">
+            <div class="modal-header">
+                <h3>Оплата Telegram Stars</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="stars-payment-container">
+                    <div class="stars-info-box">
+                        <div class="stars-big-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h4 id="starsPaymentTitle">Подписка на 30 дней</h4>
+                        <div class="stars-price">
+                            <span class="stars-amount" id="starsAmount">150</span>
+                            <span class="stars-label">Stars</span>
+                        </div>
+                    </div>
+                    <div class="stars-benefits">
+                        <div class="benefit-item">
+                            <i class="fas fa-bolt"></i>
+                            <span>Моментальная активация</span>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Безопасная оплата через Telegram</span>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-undo"></i>
+                            <span>Возможность возврата</span>
+                        </div>
+                    </div>
+                    <button class="btn-primary stars-pay-btn" id="payWithStarsBtn">
+                        <i class="fas fa-star"></i>
+                        <span>Оплатить звездами</span>
+                    </button>
+                    <button class="btn-secondary" id="backToMethodsBtn">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Назад к способам оплаты</span>
+                    </button>
+                </div>
+                <input type="hidden" id="starsPlanDays">
+                <input type="hidden" id="starsIsRenewal">
+            </div>
+        </div>
+    </div>
+
+    <div id="supportPaymentModal" class="modal">
+        <div class="modal-content medium">
+            <div class="modal-header">
+                <h3>Оплата через поддержку</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="support-payment-info">
+                    <div class="payment-instruction">
+                        <h5>Инструкция по оплате:</h5>
+                        <ol>
+                            <li>Нажмите кнопку "Перейти в поддержку"</li>
+                            <li>Напишите боту /start</li>
+                            <li>Нажмите на кнопки: Написать в поддержку -> Оплата товара</li>
+                            <li>После чего свободный администратор возьмет ваше обращения</li>
+                        </ol>
+                    </div>
+
+                    <div class="payment-actions">
+                        <a href="https://t.me/mr_helpers_bot" target="_blank" class="btn-primary support-action-btn">
+                            <i class="fab fa-telegram-plane"></i>
+                            <span>Перейти в поддержку</span>
+                        </a>
+                        <button class="btn-secondary" id="backToMethodsFromSupport">
+                            <i class="fas fa-arrow-left"></i>
+                            <span>Назад к способам оплаты</span>
+                        </button>
+                    </div>
+
+                    <input type="hidden" id="supportPlanDays">
+                    <input type="hidden" id="supportIsRenewal">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="cryptoPaymentModal" class="modal">
+        <div class="modal-content medium">
+            <div class="modal-header">
+                <h3>Оплата через Crypto Bot</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="stars-payment-container">
+                    <div class="stars-info-box" style="border-color: rgba(59, 130, 246, 0.3); background: linear-gradient(145deg, rgba(59, 130, 246, 0.1), rgba(37, 99, 235, 0.05));">
+                        <div class="stars-big-icon" style="background: linear-gradient(135deg, #3B82F6, #2563EB); box-shadow: 0 8px 32px rgba(37, 99, 235, 0.3);">
+                            <i class="fab fa-bitcoin"></i>
+                        </div>
+                        <h4 id="cryptoPaymentTitle">Ожидание оплаты...</h4>
+                        <div class="stars-price">
+                            <span class="stars-amount" id="cryptoAmount" style="background: white; -webkit-background-clip: text; -webkit-text-fill-color: white;">0.00</span>
+                            <span class="stars-label" id="cryptoCurrencyLabel">USD</span>
+                        </div>
+                    </div>
+
+                    <div class="payment-instruction">
+                        <p style="color: var(--gray-300); text-align: center; margin-bottom: 15px;">
+                            Нажмите кнопку ниже, чтобы перейти к оплате. После оплаты нажмите "Я оплатил".
+                        </p>
+                    </div>
+                    <div class="payment-actions" style="grid-template-columns: 1fr;">
+                        <a href="#" id="openCryptoLinkBtn" target="_blank" class="btn-primary" style="text-decoration: none;">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>Перейти к оплате</span>
+                        </a>
+
+                        <button class="btn-secondary" id="checkCryptoPaymentBtn" style="margin-top: 10px; background: var(--success); color: white; border: none;">
+                            <i class="fas fa-check"></i>
+                            <span>Я оплатил</span>
+                        </button>
+                    </div>
+                    <div id="cryptoStatusText" class="text-center text-muted" style="margin-top: 10px; font-size: 13px;"></div>
+                </div>
+                <input type="hidden" id="cryptoInvoiceId">
+                <input type="hidden" id="cryptoPlanDays">
+                <input type="hidden" id="cryptoIsRenewal">
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer"></div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
